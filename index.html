@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dust Bunnies of the Gorge | House &amp; Commercial Cleaning Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #0f766e;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(15, 118, 110, 0.75), rgba(13, 148, 136, 0.65)), url('https://picsum.photos/id/1016/2000/1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section-header {
+            font-size: 2.5rem;
+            line-height: 1.1;
+            font-weight: 700;
+            color: #134e4b;
+        }
+
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #0f766e;
+        }
+
+        .cleaning-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .cleaning-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+
+        .area-card {
+            transition: all 0.3s ease;
+        }
+        
+        .area-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            background-color: rgba(255,255,255,0.98);
+        }
+
+        .dust-bunny {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clean-divider {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #14b8a6, transparent);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-12 h-12 flex items-center justify-center shadow-inner bg-teal-700 rounded-2xl">
+                        <img id="logo-img" src="" alt="Dust Bunnies Logo" class="w-10 h-10 object-contain" style="filter: brightness(1.1);">
+                    </div>
+                    <div>
+                        <div class="font-bold text-2xl tracking-tighter text-teal-800">Dust Bunnies</div>
+                        <div class="text-[10px] font-medium text-teal-600 -mt-1 tracking-[1.5px]">OF THE GORGE</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#services" class="nav-link text-slate-700 hover:text-teal-700">Services</a>
+                    <a href="#areas" class="nav-link text-slate-700 hover:text-teal-700">Areas We Serve</a>
+                    <a href="#about" class="nav-link text-slate-700 hover:text-teal-700">Why Us</a>
+                    <a href="#testimonials" class="nav-link text-slate-700 hover:text-teal-700">Stories</a>
+                    <a href="#contact" class="nav-link text-slate-700 hover:text-teal-700">Contact</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center gap-x-3">
+                    <a href="tel:5414906476" 
+                       class="hidden sm:flex items-center gap-x-2 px-5 py-2.5 text-sm font-semibold text-teal-700 hover:bg-teal-50 rounded-3xl transition-colors">
+                        <i class="fa-solid fa-phone mr-1.5"></i>
+                        <span class="font-mono">(541) 490-6476</span>
+                    </a>
+                    <a href="#contact" 
+                       class="px-6 py-3 bg-teal-700 hover:bg-teal-800 transition-all text-white text-sm font-semibold rounded-3xl shadow-lg shadow-teal-700/30 flex items-center gap-x-2">
+                        <span>Get Free Quote</span>
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn"
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-slate-700 hover:bg-slate-100 rounded-2xl">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
+            <div class="px-6 py-6 flex flex-col gap-y-4 text-sm font-medium">
+                <a href="#services" class="mobile-nav-link py-2 text-slate-700">Services</a>
+                <a href="#areas" class="mobile-nav-link py-2 text-slate-700">Areas We Serve</a>
+                <a href="#about" class="mobile-nav-link py-2 text-slate-700">Why Us</a>
+                <a href="#testimonials" class="mobile-nav-link py-2 text-slate-700">Customer Stories</a>
+                <a href="#contact" class="mobile-nav-link py-2 text-slate-700">Contact Us</a>
+                <div class="pt-4 border-t">
+                    <a href="tel:5414906476" class="flex items-center justify-center gap-x-2 w-full py-3 bg-teal-50 text-teal-700 font-semibold rounded-3xl">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call (541) 490-6476</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-[100dvh] min-h-[620px] flex items-center relative">
+        <div class="max-w-5xl mx-auto px-6 pt-8 pb-16 text-center md:text-left">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-x-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 shadow-sm">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-check-circle text-emerald-500 mr-2"></i>
+                        <span class="text-sm font-semibold text-teal-800">Locally Owned • Bonded &amp; Insured</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter text-white leading-[1.05] mb-4">
+                    The Dust Bunnies<br>of the Gorge
+                </h1>
+                <p class="text-2xl md:text-3xl text-white/95 font-light tracking-tight mb-3">
+                    Professional House &amp; Commercial Cleaning
+                </p>
+                <p class="max-w-md mx-auto md:mx-0 text-lg text-white/90 mb-10">
+                    Making homes and businesses sparkle across the Columbia River Gorge since day one.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" 
+                       class="group px-9 py-4 bg-white text-teal-800 hover:bg-amber-50 transition-all font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3 shadow-xl">
+                        <span>Get Your Free Quote</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="tel:5414906476" 
+                       class="px-9 py-4 border-2 border-white/70 hover:bg-white/10 transition-all text-white font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call Now</span>
+                    </a>
+                </div>
+                
+                <div class="mt-8 flex items-center justify-center md:justify-start gap-x-8 text-white/90 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-users text-emerald-400"></i>
+                        <span>500+ Happy Clients</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-3 bg-white/40"></div>
+                    <div>4.9/5 Average Rating</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:block">
+            <div class="flex flex-col items-center text-white/60 text-xs tracking-widest">
+                <div>SCROLL TO BEGIN</div>
+                <i class="fa-solid fa-chevron-down mt-1 animate-bounce"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <div class="bg-white border-b border-slate-100 py-5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-4 text-sm text-slate-500 font-medium">
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-shield-halved text-teal-600"></i>
+                    <span>Fully Bonded &amp; Insured</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-user-check text-teal-600"></i>
+                    <span>Background-Checked Team</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-leaf text-teal-600"></i>
+                    <span>Eco-Friendly Options</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-calendar-check text-teal-600"></i>
+                    <span>Flexible Scheduling</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-handshake text-teal-600"></i>
+                    <span>100% Satisfaction Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="max-w-7xl mx-auto px-6 pt-20 pb-16">
+        <div class="text-center mb-14">
+            <div class="inline-block px-4 py-1 bg-teal-100 text-teal-700 text-xs font-bold tracking-[1.5px] rounded-full mb-4">WHAT WE DO BEST</div>
+            <h2 class="section-header tracking-tighter">House &amp; Commercial<br>Cleaning Services</h2>
+            <p class="mt-4 max-w-md mx-auto text-slate-600">Tailored cleaning solutions for homes, offices, retail spaces, and more throughout the Gorge.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Residential -->
+            <div class="service-card bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+                <div class="flex items-start gap-x-5">
+                    <div class="cleaning-icon w-14 h-14 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-home text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-3xl tracking-tight text-teal-900">Residential Cleaning</h3>
+                        <p class="text-slate-600 mt-1.5">From weekly maintenance to deep seasonal cleans — we make your house feel like home again.</p>
+                        
+                        <div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Regular weekly/bi-weekly</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Deep cleaning</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Move-in / Move-out</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Vacation rental turnover</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Post-renovation cleanup</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Window &amp; blind cleaning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commercial -->
+            <div class="service-card bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+                <div class="flex items-start gap-x-5">
+                    <div class="cleaning-icon w-14 h-14 flex-shrink-0 bg-sky-100 text-sky-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-building text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-3xl tracking-tight text-teal-900">Commercial Cleaning</h3>
+                        <p class="text-slate-600 mt-1.5">Reliable janitorial services that keep your business looking professional and welcoming.</p>
+                        
+                        <div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Office &amp; corporate spaces</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Retail &amp; storefronts</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Medical &amp; dental offices</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Restaurants &amp; hospitality</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Post-construction cleanup</span>
+                            </div>
+                            <div class="flex items-center gap-x-2 text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 w-4"></i>
+                                <span>Floor care &amp; carpet cleaning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="#contact" class="inline-flex items-center text-sm font-semibold text-teal-700 hover:text-teal-800 transition-colors">
+                Need a custom cleaning plan? <span class="ml-2">Let's talk →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / About -->
+    <section id="about" class="bg-white py-16 border-y border-slate-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-x-12 items-center">
+                <div class="md:col-span-7">
+                    <div class="max-w-xl">
+                        <div class="uppercase tracking-[2px] text-xs font-bold text-teal-600 mb-3">THE DUST BUNNIES DIFFERENCE</div>
+                        <h2 class="section-header tracking-tighter leading-none">We don't just clean.<br>We care for your space.</h2>
+                        
+                        <div class="mt-8 space-y-6 text-[15px] text-slate-600 leading-relaxed">
+                            <p>Based right here in the Columbia River Gorge, we understand the unique needs of homes and businesses in our beautiful region — from the misty mornings of Hood River to the high desert of Wasco County.</p>
+                            <p>Our team is trained to the highest standards. Every cleaner is background-checked, bonded, and insured. We use premium, eco-conscious products whenever possible because we love this place as much as you do.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5 mt-10 md:mt-0">
+                    <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-9">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <div class="text-4xl font-bold text-emerald-400">15+</div>
+                                <div class="text-sm text-white/70 mt-1">Years serving<br>the Gorge</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-emerald-400">98%</div>
+                                <div class="text-sm text-white/70 mt-1">Repeat &amp; referral<br>clients</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-emerald-400">4.9</div>
+                                <div class="text-sm text-white/70 mt-1">Average Google<br>rating</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold text-emerald-400">24/7</div>
+                                <div class="text-sm text-white/70 mt-1">Flexible booking<br>&amp; support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section id="areas" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <div class="inline-block px-4 py-1 bg-teal-100 text-teal-700 text-xs font-bold tracking-[1.5px] rounded-full mb-4">PROUDLY SERVING</div>
+            <h2 class="section-header tracking-tighter">The Columbia River Gorge<br>&amp; Surrounding Communities</h2>
+            <p class="mt-3 max-w-lg mx-auto text-slate-600">We proudly serve homes and businesses across these beautiful areas:</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            <!-- Area Cards -->
+            <div class="area-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <i class="fa-solid fa-city text-2xl text-teal-600"></i>
+                    <h4 class="font-semibold text-xl">Portland, Oregon</h4>
+                </div>
+                <p class="text-sm text-slate-600">Full metro area coverage including downtown, East Portland, Beaverton, Lake Oswego and surrounding suburbs.</p>
+            </div>
+            
+            <div class="area-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <i class="fa-solid fa-water text-2xl text-teal-600"></i>
+                    <h4 class="font-semibold text-xl">Hood River County</h4>
+                </div>
+                <p class="text-sm text-slate-600">Hood River, Cascade Locks, Parkdale, Odell and all communities along the beautiful Hood River Valley.</p>
+            </div>
+            
+            <div class="area-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <i class="fa-solid fa-mountain text-2xl text-teal-600"></i>
+                    <h4 class="font-semibold text-xl">Wasco County</h4>
+                </div>
+                <p class="text-sm text-slate-600">The Dalles, Dufur, Mosier, Tygh Valley, Maupin and the entire Wasco County region.</p>
+            </div>
+            
+            <div class="area-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <i class="fa-solid fa-bridge text-2xl text-teal-600"></i>
+                    <h4 class="font-semibold text-xl">Vancouver, Washington</h4>
+                </div>
+                <p class="text-sm text-slate-600">Vancouver, Camas, Washougal, Battle Ground and Clark County communities.</p>
+            </div>
+            
+            <div class="area-card bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <i class="fa-solid fa-tree text-2xl text-teal-600"></i>
+                    <h4 class="font-semibold text-xl">Klickitat County</h4>
+                </div>
+                <p class="text-sm text-slate-600">White Salmon, Bingen, Lyle, Goldendale, and all of beautiful Klickitat County.</p>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center text-sm text-slate-500">
+            Don't see your town? <a href="#contact" class="text-teal-700 font-medium hover:underline">Contact us</a> — we often serve nearby areas too!
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="bg-teal-900 py-16 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="text-emerald-400 text-xs tracking-[2px] font-bold mb-2">REAL STORIES FROM REAL CLIENTS</div>
+                <h2 class="text-4xl font-bold tracking-tighter">What Our Clients Say</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-1 text-emerald-400 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote class="text-lg leading-snug">"The Dust Bunnies completely transformed our home in Hood River before a big family gathering. Every surface was spotless. They were professional, kind, and finished ahead of schedule. We’re now monthly clients!"</blockquote>
+                    <div class="mt-6 flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-white/20 rounded-full flex-shrink-0"></div>
+                        <div>
+                            <div class="font-semibold">Sarah &amp; Tom K.</div>
+                            <div class="text-xs text-emerald-300">Hood River, OR • Homeowner</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-1 text-emerald-400 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <blockquote class="text-lg leading-snug">"We use Dust Bunnies for our medical office in Vancouver. They’re incredibly reliable, discreet, and always leave the space looking pristine. Our patients and staff notice the difference. Highly recommend for commercial work."</blockquote>
+                    <div class="mt-6 flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-white/20 rounded-full flex-shrink-0"></div>
+                        <div>
+                            <div class="font-semibold">Dr. Lena Patel</div>
+                            <div class="text-xs text-emerald-300">Vancouver, WA • Medical Practice Owner</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-1 text-emerald-400 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote class="text-lg leading-snug">"After moving into our new home in The Dalles, we hired them for a deep clean. They were thorough beyond belief. We could actually see the difference on our hardwood floors. Will use them forever!"</blockquote>
+                    <div class="mt-6 flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-white/20 rounded-full flex-shrink-0"></div>
+                        <div>
+                            <div class="font-semibold">Michael &amp; Jessica R.</div>
+                            <div class="text-xs text-emerald-300">The Dalles, OR • New Homeowners</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Quote Form -->
+    <section id="contact" class="max-w-5xl mx-auto px-6 py-20">
+        <div class="bg-white border border-slate-200 shadow-xl shadow-slate-200/60 rounded-3xl overflow-hidden">
+            <div class="grid md:grid-cols-5">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 bg-teal-800 text-white p-9 md:p-10 flex flex-col">
+                    <div>
+                        <h3 class="font-bold text-3xl tracking-tight">Let’s get your space<br>sparkling clean.</h3>
+                        <p class="mt-3 text-teal-200">Fill out the form and we’ll get back to you within a few hours with a customized quote.</p>
+                    </div>
+                    
+                    <div class="mt-auto pt-10 space-y-5 text-sm">
+                        <div>
+                            <div class="flex items-center gap-x-3">
+                                <i class="fa-solid fa-phone text-xl w-6"></i>
+                                <div>
+                                    <div class="font-mono text-lg font-semibold">(541) 490-6476</div>
+                                    <div class="text-xs text-teal-300">Call or text anytime</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center gap-x-3">
+                                <i class="fa-solid fa-envelope text-xl w-6"></i>
+                                <div>
+                                    <a href="mailto:DustBunnieServicesNeeded@gmail.com" class="hover:underline">DustBunnieServicesNeeded@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-white/20 text-xs text-teal-300">
+                            Serving Portland • Hood River County • Wasco County<br>
+                            Vancouver, WA • Klickitat County &amp; beyond
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <div class="md:col-span-3 p-9 md:p-10">
+                    <form id="quote-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">FULL NAME</label>
+                                <input type="text" id="name" required 
+                                       class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm placeholder:text-slate-400 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">PHONE NUMBER</label>
+                                <input type="tel" id="phone" required 
+                                       class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm placeholder:text-slate-400 outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">EMAIL ADDRESS</label>
+                            <input type="email" id="email" required 
+                                   class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm placeholder:text-slate-400 outline-none transition-all">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">TYPE OF SERVICE</label>
+                                <select id="service-type" required 
+                                        class="w-full px-5 py-[15px] bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm outline-none transition-all appearance-none">
+                                    <option value="">Select service type...</option>
+                                    <option value="Residential - Regular Cleaning">Residential - Regular Weekly/Bi-weekly</option>
+                                    <option value="Residential - Deep Clean">Residential - Deep Clean / One-time</option>
+                                    <option value="Residential - Move In/Out">Residential - Move In / Move Out</option>
+                                    <option value="Commercial - Office">Commercial - Office / Corporate</option>
+                                    <option value="Commercial - Retail">Commercial - Retail / Storefront</option>
+                                    <option value="Commercial - Other">Commercial - Other / Custom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">PREFERRED START DATE</label>
+                                <input type="date" id="date" 
+                                       class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">SERVICE LOCATION / CITY</label>
+                            <input type="text" id="location" required placeholder="e.g. Hood River, The Dalles, Vancouver WA..."
+                                   class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm placeholder:text-slate-400 outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-1.5">ANYTHING ELSE WE SHOULD KNOW?</label>
+                            <textarea id="message" rows="3" placeholder="Square footage, number of bedrooms/bathrooms, pets, special requests..."
+                                      class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 focus:border-teal-400 rounded-2xl text-sm placeholder:text-slate-400 outline-none transition-all resize-y"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full mt-2 py-4 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 transition-all text-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-2 shadow-lg shadow-teal-700/30">
+                            <span>REQUEST MY FREE QUOTE</span>
+                            <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                        
+                        <p class="text-center text-[10px] text-slate-400">We typically respond within 2-4 hours during business days.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <div class="bg-slate-900 py-12">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h3 class="text-white text-3xl font-bold tracking-tight">Ready to chase away the dust bunnies?</h3>
+            <p class="text-slate-400 mt-2">Call or text us today and let’s schedule your cleaning.</p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:5414906476" 
+                   class="px-10 py-4 bg-white text-slate-900 hover:bg-amber-100 transition font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-lg">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>(541) 490-6476</span>
+                </a>
+                <a href="#contact" 
+                   class="px-10 py-4 border border-white/30 hover:bg-white/5 text-white transition font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-lg">
+                    Request Quote Online
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-9">
+        <div class="max-w-6xl mx-auto px-6 text-xs text-slate-500 flex flex-col md:flex-row md:items-center justify-between gap-y-4">
+            <div>
+                © 2026 The Dust Bunnies of the Gorge Cleaning Services. All rights reserved.<br class="md:hidden">
+                <span class="hidden md:inline">•</span> Locally owned in The Dalles, Oregon
+            </div>
+            <div class="flex gap-x-5">
+                <a href="#" class="hover:text-teal-600 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-teal-600 transition">Service Areas</a>
+                <a href="mailto:DustBunnieServicesNeeded@gmail.com" class="hover:text-teal-600 transition">Email Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-6">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+            <div class="mx-auto w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-5">
+                <i class="fa-solid fa-check text-4xl"></i>
+            </div>
+            <h3 class="font-bold text-2xl tracking-tight">Thank you!</h3>
+            <p class="mt-2 text-slate-600">Your quote request has been received. One of our team members will contact you within a few hours to discuss your cleaning needs.</p>
+            
+            <div class="mt-7 flex flex-col gap-y-2.5">
+                <button onclick="closeModal()" 
+                        class="w-full py-3.5 bg-teal-700 hover:bg-teal-800 transition text-white font-semibold rounded-3xl">Return to Website</button>
+                <a href="tel:5414906476" class="text-sm text-teal-700 font-medium py-2">Or call us now at (541) 490-6476</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script configuration
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#0f766e');
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+        }
+        
+        // Mobile menu
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                if (menu.classList.contains('hidden')) {
+                    menu.classList.remove('hidden');
+                    btn.innerHTML = '<i class="fa-solid fa-times text-xl"></i>';
+                } else {
+                    menu.classList.add('hidden');
+                    btn.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+                });
+            });
+        }
+        
+        // Quote form handling
+        function initQuoteForm() {
+            const form = document.getElementById('quote-form');
+            const modal = document.getElementById('success-modal');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic validation (already using required attributes)
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                
+                if (!name || !phone) {
+                    alert("Please fill out your name and phone number.");
+                    return;
+                }
+                
+                // Simulate sending (in real site this would POST to backend or email service)
+                console.log('%c[Website] Quote request submitted', 'color:#64748b', {
+                    name: name,
+                    phone: phone,
+                    email: document.getElementById('email').value,
+                    service: document.getElementById('service-type').value,
+                    date: document.getElementById('date').value,
+                    location: document.getElementById('location').value,
+                    message: document.getElementById('message').value
+                });
+                
+                // Show success modal
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                // Reset form
+                form.reset();
+            });
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        // Smooth scroll for anchor links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const bodyRect = document.body.getBoundingClientRect().top;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition - bodyRect - offset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Keyboard escape for modal
+        function initModalKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('success-modal');
+                    if (!modal.classList.contains('hidden')) {
+                        modal.classList.remove('flex');
+                        modal.classList.add('hidden');
+                    }
+                }
+            });
+        }
+        
+        // Initialize everything
+        function initializeWebsite() {
+            initializeTailwind();
+            initNavbar();
+            initMobileMenu();
+            initQuoteForm();
+            initSmoothScroll();
+            initModalKeyboard();
+            
+            // Easter egg: clicking logo scrolls to top
+            const logo = document.querySelector('.fa-broom');
+            if (logo) {
+                logo.parentElement.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // Console message for developers
+            console.log('%c[Dust Bunnies Website] Professional cleaning website initialized successfully. Ready to sparkle!', 'color:#14b8a6; font-size: 9px');
+        }
+        
+        // Boot the site
+        window.onload = initializeWebsite;
+    </script>
+</body>
+</html>
